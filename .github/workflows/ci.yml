@@ -24,7 +24,7 @@ jobs:
             python: '3.12'
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python }}
       - run: python -m pip install pytest
@@ -44,7 +44,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.11'
       - name: Remote client must not import Engine modules
@@ -80,7 +80,7 @@ jobs:
           ref: 4e437dba8af3fcbc7b1a032003ec587ceebc6b74
           path: engine
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.11'
       - run: python -m pip install 'psycopg[binary]>=3.2'
